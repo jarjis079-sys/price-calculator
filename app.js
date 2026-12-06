@@ -20,7 +20,7 @@ const NAMES = [...new Set(PRICES.map((r) => r[1]))];
 const isApeWc = (n) => /\bAPE\b|\bW\/C\b|Weather ?Coat/i.test(n);
 const regionalOf = (n) => /Water Sealer/i.test(n) ? "water" : /Wall Putty/i.test(n) ? "putty" : /W\/C Ext\. Sealer/i.test(n) ? "ext" : /^SPD/i.test(n) ? "spd" : null;
 const cash = () => document.querySelector("input[name=pay]:checked").value === "cash";
-const curRow = () => PRICES[Number($("pack").value)] || null;
+const curRow = () => { const v = $("pack").value; return v === "" ? null : PRICES[Number(v)] || null; };
 
 // is a scheme applicable right now, and what is its effective value
 function status(key, row) {
@@ -51,7 +51,7 @@ function syncSchemes() {
 function calc() {
   syncSchemes();
   const row = curRow(), pay = cash() ? 5 : 4;
-  if (!row) { ["inv", "ben", "landed"].forEach((i) => ($(i).textContent = "–")); $("mrp").textContent = "MRP –"; $("benpct").textContent = ""; $("brk").textContent = ""; return; }
+  if (!row) { $("inv").textContent = tk(0); $("ben").textContent = tk(0, 2); $("landed").textContent = tk(0, 2); $("mrp").textContent = "MRP " + tk(0); $("benpct").textContent = "0.00% + " + tk(0, 2); $("brk").textContent = ""; return; }
   const inv = row[pay], f = (Number(S.tax) || 0) / 100;
   let pct = 0, taka = 0;
   SCHEMES.forEach(([k, , , t]) => { const st = status(k, row); if (!st.on) return; const v = Number(rate(k, row)) || 0; if (t === "tk") taka += v; else pct += v; });
@@ -80,9 +80,27 @@ function renderList() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  $("plistnames").innerHTML = NAMES.map((n) => `<option value="${n.replace(/"/g, "&quot;")}" label="${PRICES.find((r) => r[1] === n)[0]}">`).join("");
   buildSchemes(); renderList(); fillPacks(); calc();
-  $("prod").addEventListener("input", () => { fillPacks(); calc(); });
+  const CODE = {}; PRICES.forEach((r) => (CODE[r[1]] = r[0]));
+  let act = -1;
+  const sug = $("sug");
+  function showSug() {
+    const q = $("prod").value.trim().toLowerCase();
+    const m = NAMES.filter((n) => !q || n.toLowerCase().includes(q) || CODE[n].toLowerCase().includes(q)).slice(0, 40);
+    act = -1; sug.innerHTML = m.map((n, i) => `<li data-n="${NAMES.indexOf(n)}">${n} <small>${CODE[n]}</small></li>`).join("") || "<li class='none'>No product found</li>";
+    sug.hidden = false;
+  }
+  function choose(n) { $("prod").value = n; sug.hidden = true; fillPacks(); calc(); $("prod").blur(); }
+  $("prod").addEventListener("input", () => { fillPacks(); calc(); showSug(); });
+  $("prod").addEventListener("focus", showSug);
+  $("prod").addEventListener("keydown", (e) => {
+    const li = [...sug.querySelectorAll("li[data-n]")];
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + li.length) % li.length; li.forEach((x, i) => x.classList.toggle("on", i === act)); li[act] && li[act].scrollIntoView({ block: "nearest" }); }
+    else if (e.key === "Enter" && li.length) { e.preventDefault(); choose(NAMES[li[act < 0 ? 0 : act].dataset.n]); }
+    else if (e.key === "Escape") sug.hidden = true;
+  });
+  sug.addEventListener("pointerdown", (e) => { const li = e.target.closest("li[data-n]"); if (!li) return; e.preventDefault(); choose(NAMES[li.dataset.n]); });
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".combo")) sug.hidden = true; });
   $("pack").addEventListener("change", calc);
   document.querySelectorAll("input[name=pay]").forEach((e) => e.addEventListener("change", calc));
   $("sch").addEventListener("input", (e) => {
@@ -94,6 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $("search").addEventListener("input", renderList);
   $("plist").addEventListener("click", (e) => {
     const b = e.target.closest(".use"); if (!b) return; const i = Number(b.dataset.i);
-    $("prod").value = PRICES[i][1]; fillPacks(i); calc(); $("calc").scrollIntoView({ behavior: "smooth" });
+    $("prod").value = PRICES[i][1]; sug.hidden = true; fillPacks(i); calc(); $("calc").scrollIntoView({ behavior: "smooth" });
   });
 });

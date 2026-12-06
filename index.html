@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:66px}
 body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--k)}
 nav{position:sticky;top:0;z-index:5;background:var(--k);display:flex;align-items:center;gap:6px;padding:8px 22px;overflow-x:auto}
-nav img{height:36px;background:#fff;border-radius:8px;padding:3px 6px}nav b{font-size:1.05rem;color:#fff;margin:0 auto 0 8px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}nav b span{color:var(--y)}
+nav img{flex:none;height:36px;background:#fff;border-radius:8px;padding:3px 6px}nav b{font-size:1.05rem;color:#fff;margin:0 auto 0 8px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}nav b span{color:var(--y)}
 nav a{color:#ffffffcc;text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap;padding:7px 12px;border-bottom:3px solid transparent}nav a:hover{color:#fff;border-color:var(--y)}
 .hero{background:var(--k);color:#fff;padding:34px 20px 84px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 62%,var(--y) 62% 72%,var(--r) 72% 82%,var(--p) 82% 92%,var(--c) 92%)}
@@ -26,6 +26,9 @@ h2 i{font-style:normal;width:30px;height:30px;border-radius:6px;color:#fff;displ
 label,.lbl{display:block;font-size:.72rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;min-width:0}
 input,select{width:100%;min-width:0;margin-top:5px;padding:11px 10px;font-size:1rem;border:0;border-bottom:3px solid var(--line);border-radius:6px 6px 0 0;background:#f6f6f3;color:var(--k);transition:.15s}
 input:focus,select:focus{outline:none;border-bottom-color:var(--c);background:#fff;box-shadow:0 4px 14px #00aeef33}input:disabled{background:#ececea;color:var(--mut)}input.bad{border-bottom-color:var(--r)}
+.combo{position:relative}.sug{position:absolute;left:0;right:0;top:100%;z-index:20;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:2px solid var(--k);border-radius:8px;max-height:min(300px,50vh);overflow:auto;box-shadow:0 12px 30px #0003;-webkit-overflow-scrolling:touch}
+.sug li{padding:12px 10px;border-radius:6px;cursor:pointer;font-size:1rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--k);line-height:1.25}.sug li small{color:var(--mut);margin-left:4px}
+.sug li:hover,.sug li.on{background:var(--y)}.sug li.none{color:var(--mut);cursor:default}.sug li.none:hover{background:none}
 .pick{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:16px;align-items:end}
 .seg{display:flex;gap:0;margin-top:5px}.seg label{flex:1;text-transform:none;font-size:1rem;cursor:pointer;margin:0}
 .seg input{display:none}.seg span{display:block;text-align:center;padding:11px;border:2px solid var(--k);font-weight:800;color:var(--k);letter-spacing:.03em}
@@ -54,7 +57,13 @@ footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;pad
  .hero{padding:24px 16px 66px}.hero h1{font-size:1.6rem;max-width:250px}.hero p{font-size:.92rem;max-width:300px}.hero:before{background:linear-gradient(112deg,transparent 74%,var(--y) 74% 82%,var(--r) 82% 90%,var(--p) 90%)}
  main{padding:0 10px;margin-top:-40px}section{padding:16px 13px;border-left-width:6px;margin-bottom:16px}h2{font-size:1rem}.sub{margin-left:0;font-size:.82rem}
  .pick{grid-template-columns:1fr 1fr}.pick>:first-child{grid-column:1/-1}.res{grid-template-columns:1fr}.box{border-right:0;border-bottom:2px solid var(--line)}.box b{font-size:1.3rem}.box.big b{font-size:1.9rem}
- td{padding:7px 4px;font-size:.86rem}td input{max-width:90px}.note{font-size:.76rem}
+ td{padding:7px 4px;font-size:.86rem}.note{font-size:.78rem}
+ .scroll thead{display:none}.scroll table,.scroll tbody{display:block}
+ #sch tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:center}
+ #sch td{display:block;border:0;padding:0!important;background:none!important}#sch td:first-child{font-weight:700;grid-column:1;grid-row:1}
+ #sch td:nth-child(2){grid-column:2;grid-row:1;display:flex;align-items:center;gap:6px}#sch td:nth-child(3){grid-column:1/-1;grid-row:2}td input{max-width:110px}
+ input,select{font-size:16px}
+
  .tbl{max-height:65vh}.tbl thead{display:none}.tbl tbody,.tbl tr,.tbl td{display:block}
  #plist tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px;padding:10px 6px;border-bottom:1px solid var(--line)}
  #plist td{border:0;padding:2px 0;text-align:left;background:none!important}#plist td:first-child{grid-column:1/-1;font-weight:700}
@@ -68,8 +77,8 @@ footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;pad
 <main>
 <section id="calc"><h2><i>1</i>Landed Price</h2><p class="sub">Choose a product and pack size, then Credit or Cash.</p>
  <div class="pick">
-  <label>Product name<input id="prod" list="plistnames" placeholder="Type to search products…" autocomplete="off"></label>
-  <label>Pack size<select id="pack"></select></label>
+  <div class="lbl combo">Product name<input id="prod" placeholder="Type to search products…" autocomplete="off" autocapitalize="off" spellcheck="false"><ul id="sug" class="sug" hidden></ul></div>
+  <label>Pack size<select id="pack" autocomplete="off"></select></label>
   <div class="lbl">Dealer type<div class="seg"><label><input type="radio" name="pay" value="credit" checked><span>Credit</span></label><label><input type="radio" name="pay" value="cash"><span>Cash</span></label></div></div>
  </div>
  <div class="res">
@@ -91,7 +100,6 @@ footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;pad
 </section>
 </main>
 <footer>Prices and scheme rates are for December 2026. Check with your sales office before quoting.</footer>
-<datalist id="plistnames"></datalist>
 
 <script src="products.js"></script><script src="app.js"></script>
 </body></html>
