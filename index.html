@@ -51,8 +51,17 @@ td{padding:7px 8px;border-bottom:1px solid var(--line);font-size:.93rem}td input
 .tbl{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:6px}.tbl th{position:sticky;top:0;background:var(--k);color:#fff;border:0}td.r,th.r{text-align:right}
 .use{border:0;border-radius:6px;padding:6px 14px;font-size:.75rem;font-weight:800;cursor:pointer;color:var(--k);background:var(--y);text-transform:uppercase;letter-spacing:.05em}.use:hover{background:var(--c)}
 .empty{color:var(--mut)}
+.money{display:flex;align-items:center;gap:4px;margin-top:3px}.money span{font-size:1.5rem;font-weight:700}.money input{margin:0;font-size:1.5rem;font-weight:700;padding:4px 6px}
+td .hint{display:block;font-size:.74rem;color:var(--mut);margin-top:2px}.tax b{color:var(--k)}
+.credits{background:#fff;text-align:center;padding:18px 16px 20px;border-bottom:1px solid var(--line)}
+.cred-title{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}
+.lead b{display:block;font-size:19px;color:var(--p);line-height:1.25}.lead span{color:var(--mut);font-size:.9rem;font-weight:600}
+.team{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 30px;margin-top:14px}
+.mem{padding-top:8px;border-top:3px solid var(--c);min-width:170px}.mem:nth-child(1){border-color:var(--y)}.mem:nth-child(2){border-color:var(--r)}
+.mem b{display:block;font-size:16px}.mem span{font-size:.78rem;color:var(--mut)}
 footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;padding:22px 16px;border-top:6px solid;border-image:linear-gradient(90deg,var(--y),var(--r),var(--p),var(--c)) 1}
 @media(max-width:760px){
+ .credits{padding:16px 12px 18px}.team{gap:10px 16px}.mem{min-width:0;flex:1 1 40%}
  nav{padding:8px 10px;gap:2px}nav img{height:30px}nav b{display:none}nav a{font-size:.8rem;padding:7px 9px}
  .hero{padding:24px 16px 66px}.hero h1{font-size:1.6rem;max-width:250px}.hero p{font-size:.92rem;max-width:300px}.hero:before{background:linear-gradient(112deg,transparent 74%,var(--y) 74% 82%,var(--r) 82% 90%,var(--p) 90%)}
  main{padding:0 10px;margin-top:-40px}section{padding:16px 13px;border-left-width:6px;margin-bottom:16px}h2{font-size:1rem}.sub{margin-left:0;font-size:.82rem}
@@ -73,6 +82,13 @@ footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;pad
 </head>
 <body>
 <nav><img src="logo.png" alt="Berger"><b>Price<span>Calc</span></b><a href="#calc">Calculator</a><a href="#schemes">Schemes</a><a href="#products">Product List</a></nav>
+<div class="credits"><div class="cred-title">Developed By</div>
+<div class="lead"><b>Md. Zahidul Hasan</b><span>TM – Chittagong Sales</span></div>
+<div class="team">
+<div class="mem"><b>Jarjis Ibne Arshad</b><span>Intern – Chittagong Sales</span></div>
+<div class="mem"><b>Nobosree Das</b><span>Intern – Chittagong Sales</span></div>
+<div class="mem"><b>Jannatul Mawa</b><span>Intern – Chittagong Sales</span></div>
+</div></div>
 <div class="hero"><div class="in"><h1>Product <span>Price</span> Calculator</h1><p>Pick a product, pack size and Credit or Cash – get the invoice price and your landed price after schemes.</p></div></div>
 <main>
 <section id="calc"><h2><i>1</i>Landed Price</h2><p class="sub">Choose a product and pack size, then Credit or Cash.</p>
@@ -82,7 +98,7 @@ footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;pad
   <div class="lbl">Dealer type<div class="seg"><label><input type="radio" name="pay" value="credit" checked><span>Credit</span></label><label><input type="radio" name="pay" value="cash"><span>Cash</span></label></div></div>
  </div>
  <div class="res">
-  <div class="box"><small>Invoice price</small><b id="inv">–</b><em id="mrp">MRP –</em></div>
+  <div class="box"><small>Invoice price (editable)</small><div class="money"><span>৳</span><input id="inv" type="number" min="0" step="any" value="0" inputmode="decimal" autocomplete="off"></div><em id="mrp">MRP ৳ 0</em></div>
   <div class="box"><small>Total benefit (after tax)</small><b id="ben">–</b><em id="benpct"></em></div>
   <div class="box big"><small>Landed price</small><b id="landed">–</b><em>Ultimate result</em></div>
  </div>
@@ -91,7 +107,7 @@ footer{background:var(--k);color:#ffffffb3;text-align:center;font-size:.8rem;pad
 
 <section id="schemes"><h2><i>2</i>Scheme List</h2><p class="sub">Defaults are the current rates. Edit any value to match changing scheme rates.</p>
  <div class="scroll"><table><thead><tr><th>Scheme name</th><th>Benefit</th><th>Applies to</th></tr></thead><tbody id="sch"></tbody></table></div>
- <div class="tools"><div class="tax">After-tax factor <input id="tax" type="number" min="0" max="100" step="any" value="90"> %</div><button class="ghost" id="reset">Reset to defaults</button></div>
+ <div class="tools"><div class="tax">After-tax factor: <b>90% (fixed)</b></div><button class="ghost" id="reset">Reset to defaults</button></div>
 </section>
 
 <section id="products"><h2><i>3</i>Product List</h2><p class="sub">Dec 2026 prices. Tap “Use” to load a product into the calculator.</p>
